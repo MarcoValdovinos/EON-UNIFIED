@@ -1,7 +1,7 @@
 import json, hashlib, os
 from pathlib import Path
 from datetime import datetime, timezone
-from eon.integrity.merkle import merkle_root, get_event_hashes, get_all_hashes
+from eon.integrity.merkle import merkle_root, get_event_hashes, get_all_hashes, get_all_hashes
 from eon.core.canonical import canonical_bytes
 # Checkpoint = raiz Merkle + secuencia + hash checkpoint anterior + firma
 # Se publica en EON-ANCHORS, repo separado. GitHub es primer anclaje, no garantia absoluta.
