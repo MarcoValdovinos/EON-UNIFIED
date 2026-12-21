@@ -1,0 +1,1 @@
+{"claim_id": "CLAIM-002", "missing_requirements": ["timestamp_verifiable", "independent_source", "causal_evidence"], "note": "Si falta 1 requisito, el estado no puede ser respaldado."}
