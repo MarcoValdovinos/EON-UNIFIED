@@ -1,6 +1,7 @@
+# EON 0.4 - Merkle extendido. Ya no solo events. Incluye claims, ignorancia, procedencia.
+# Si alguien borra una contradicción, el root cambia, corazón. Ninguna contradicción desaparece sin dejar rastro.
 import hashlib, json
 from pathlib import Path
-# EON 0.2 P0 - Merkle. No da inmutabilidad solo. La raiz debe anclarse afuera.
 def sha256_hex(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 def merkle_root(hashes: list[str]) -> str:
@@ -22,4 +23,14 @@ def get_event_hashes():
         for line in p.read_text().splitlines():
             if line.strip():
                 hashes.append(json.loads(line)["event_hash"])
+    return hashes
+def get_all_hashes():
+    # EON 0.4, corazón: events + claims + ignorancia + procedencia, todo hasheado.
+    hashes = get_event_hashes()
+    for name in ["data/claims.jsonl", "data/ignorance.jsonl", "data/provenance.jsonl"]:
+        p = Path(name)
+        if not p.exists(): continue
+        for line in p.read_text().splitlines():
+            if line.strip():
+                hashes.append(sha256_hex(line.encode("utf-8")))
     return hashes

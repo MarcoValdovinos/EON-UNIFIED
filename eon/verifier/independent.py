@@ -78,18 +78,26 @@ def verify_checkpoint(all_hashes, pubkey):
         pubkey.verify(bytes.fromhex(last.get("signature","")), bytes.fromhex(last.get("checkpoint_hash","")))
     except Exception:
         print("FAIL checkpoint - firma de checkpoint invalida"); return False
+    # EON 0.4: Merkle extendido, corazón. Incluye claims + ignorancia + procedencia.
+    extra = []
+    for fname in ["claims.jsonl", "ignorance.jsonl", "provenance.jsonl"]:
+        fp = DATA / fname
+        if fp.exists():
+            for line in fp.read_text().splitlines():
+                if line.strip():
+                    extra.append(sha256_hex(line.encode("utf-8")))
     # Verifica Merkle root contra eventos actuales
-    root_calc = merkle_root_local(all_hashes)
+    root_calc = merkle_root_local(all_hashes + extra)
     if root_calc != last.get("merkle_root"):
         print(f"FAIL checkpoint - ANCHOR_CONFLICT")
         print(f"  Merkle calculado: {root_calc}")
         print(f"  Merkle anclado:   {last.get('merkle_root')}")
         print("  Alguien reescribio el ledger despues del checkpoint, corazón.")
         return False
-    if last.get("event_count") != len(all_hashes):
-        print(f"FAIL checkpoint - event_count no coincide: anclado {last.get('event_count')} vs actual {len(all_hashes)}")
+    if last.get("event_count") != len(all_hashes) + len(extra):
+        print(f"FAIL checkpoint - event_count no coincide: anclado {last.get('event_count')} vs actual {len(all_hashes) + len(extra)}")
         return False
-    print(f"PASS checkpoint - secuencia {last.get('sequence')} - Merkle root coincide - Eventos: {len(all_hashes)}")
+    print(f"PASS checkpoint - secuencia {last.get('sequence')} - Merkle root coincide - Eventos+Claims: {len(all_hashes) + len(extra)}")
     return True
 
 def main():
