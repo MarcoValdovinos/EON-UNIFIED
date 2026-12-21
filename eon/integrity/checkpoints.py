@@ -1,7 +1,7 @@
 import json, hashlib, os
 from pathlib import Path
 from datetime import datetime, timezone
-from eon.integrity.merkle import merkle_root, get_event_hashes
+from eon.integrity.merkle import merkle_root, get_event_hashes, get_all_hashes
 from eon.core.canonical import canonical_bytes
 # Checkpoint = raiz Merkle + secuencia + hash checkpoint anterior + firma
 # Se publica en EON-ANCHORS, repo separado. GitHub es primer anclaje, no garantia absoluta.
@@ -11,7 +11,7 @@ def create_checkpoint():
     pw = os.environ.get("EON_PASS", "eon1234")
     priv_pem = (key_dir / "key_test_only.pem").read_bytes()
     priv = serialization.load_pem_private_key(priv_pem, password=pw.encode())
-    hashes = get_event_hashes()
+    hashes = get_all_hashes()  # EON 0.4: incluye claims + ignorancia + procedencia
     root = merkle_root(hashes)
     ckpt_dir = Path("data/checkpoints")
     ckpt_dir.mkdir(parents=True, exist_ok=True)
