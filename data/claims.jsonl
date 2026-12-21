@@ -1,0 +1,2 @@
+{"claim_id": "CLAIM-001", "epistemic_state": "contradictorio", "note": "A y no-A pueden coexistir. Nunca se elimina una por la otra.", "refuting_evidence": ["EV-002"], "schema": "EON-CLAIM-0.3", "statement": "A precede a B", "supporting_evidence": ["EV-001"]}
+{"claim_id": "CLAIM-002", "epistemic_state": "desconocido", "note": "A y no-A pueden coexistir. Nunca se elimina una por la otra.", "refuting_evidence": [], "schema": "EON-CLAIM-0.3", "statement": "Ocurrio X", "supporting_evidence": []}

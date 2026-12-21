@@ -1,0 +1,3 @@
+{"depends_on": "CLAIM-B", "from": "CLAIM-A"}
+{"depends_on": "CLAIM-C", "from": "CLAIM-B"}
+{"depends_on": "CLAIM-A", "from": "CLAIM-C"}
