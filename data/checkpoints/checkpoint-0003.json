@@ -1,0 +1,12 @@
+{
+  "checkpoint_hash": "2396fcd6b2eec7a8b331d74a159cf2041fff97bfc40eedd44c70c1d62f376b72",
+  "created_at": "2026-12-21T22:29:09.509489+00:00 [DECLARED, NO CONFIABLE]",
+  "event_count": 10,
+  "key_id": "KEY-TEST-001",
+  "key_type": "TEST_ONLY",
+  "merkle_root": "ff1a1bb3a32ed3f5c4b6f2bc864a7efe1a6cfc31ac9f377cc91c34c29252e33a",
+  "previous_checkpoint_hash": "191a3c852285ec48ca3ad3cf1a01f5a75f41a64361b908e028aff36ae9424e27",
+  "schema": "EON-CHECKPOINT-0.2-P0",
+  "sequence": 3,
+  "signature": "d402c52ac8a342cb00620f42e551a2bdb83d6ad18fb560d125762fe9073ad5717fc60882e419d0751a49727a7cc3a45f4e53715e3f90ada3c709b03c0a8e7b0c"
+}
