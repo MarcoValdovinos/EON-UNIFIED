@@ -78,7 +78,7 @@ def verify_checkpoint(all_hashes, pubkey):
         pubkey.verify(bytes.fromhex(last.get("signature","")), bytes.fromhex(last.get("checkpoint_hash","")))
     except Exception:
         print("FAIL checkpoint - firma de checkpoint invalida"); return False
-    # EON 0.4: Merkle extendido, corazón. Incluye claims + ignorancia + procedencia.
+    # EON 0.4: Merkle extendido, . Incluye claims + ignorancia + procedencia.
     extra = []
     for fname in ["claims.jsonl", "ignorance.jsonl", "provenance.jsonl"]:
         fp = DATA / fname
@@ -92,7 +92,7 @@ def verify_checkpoint(all_hashes, pubkey):
         print(f"FAIL checkpoint - ANCHOR_CONFLICT")
         print(f"  Merkle calculado: {root_calc}")
         print(f"  Merkle anclado:   {last.get('merkle_root')}")
-        print("  Alguien reescribio el ledger despues del checkpoint, corazón.")
+        print("  Alguien reescribio el ledger despues del checkpoint, .")
         return False
     if last.get("event_count") != len(all_hashes) + len(extra):
         print(f"FAIL checkpoint - event_count no coincide: anclado {last.get('event_count')} vs actual {len(all_hashes) + len(extra)}")
@@ -114,7 +114,7 @@ def main():
     if not ok3:
         print("VERIFICACIÓN FALLIDA - CHECKPOINT"); sys.exit(1)
     print("VERIFICACIÓN CORRECTA - INDEPENDIENTE - EON 0.2 P0")
-    print("Este verificador NO importó ledger.py, corazón. Es independiente.")
+    print("Este verificador NO importó ledger.py. Es independiente.")
 
 if __name__=="__main__":
     main()
