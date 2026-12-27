@@ -8,3 +8,5 @@ data/backup*.jsonl
 data/*.bak
 # No subir data/events.jsonl con datos de prueba? Sí lo subimos para que otros verifiquen, pero sin claves.
 # Si un día hay datos sensibles, se quita de aquí y se pone en .gitignore.
+__pycache__/
+*.pyc
