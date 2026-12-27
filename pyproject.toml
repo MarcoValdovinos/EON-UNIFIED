@@ -1,3 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eon"
+version = "0.5.0"
+description = "EON - Conserva contradicciones sin borrar rastro. TEST_ONLY."
+
+[project.scripts]
+eon = "eon.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["eon*"]
+exclude = ["tests*", "data*", "config*", "anchors*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
